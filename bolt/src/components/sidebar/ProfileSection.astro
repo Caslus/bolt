@@ -1,0 +1,61 @@
+---
+const { user } = Astro.props;
+---
+
+<div
+    class="p-4 flex flex-col items-center bg-base-200 border-t border-base-300 absolute bottom-0 left-0 w-full"
+>
+    <div class="flex items-center gap-3 mb-2">
+        <div class="avatar">
+            <div
+                class="w-10 h-10 rounded-full bg-neutral text-neutral-content flex items-center justify-center"
+            >
+                <span class="text-lg">👤</span>
+            </div>
+        </div>
+        <span class="font-medium">Hello, {user?.name || "User"}</span>
+    </div>
+    <button
+        type="button"
+        class="btn btn-sm btn-block btn-ghost text-base-content/70 border-base-300 flex items-center gap-2"
+        onclick="handleLogout()"
+    >
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-4 h-4"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15"
+            ></path>
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M18 12H9m0 0l3-3m-3 3l3 3"></path>
+        </svg>
+        Logout
+    </button>
+</div>
+<script>
+    declare global {
+        interface Window {
+            handleLogout: () => Promise<void>;
+        }
+    }
+
+    window.handleLogout = async function () {
+        const { signOut } = await import("../../lib/authClient.js");
+        await signOut({
+            fetchOptions: {
+                onSuccess: () => {
+                    window.location.href = "/";
+                },
+            },
+        });
+    };
+</script>

@@ -1,0 +1,9 @@
+---
+import "../styles/global.css";
+import MainLayout from "../layouts/MainLayout.astro";
+import LoginForm from "../components/LoginForm";
+---
+
+<MainLayout title="Bolt - Login">
+	<LoginForm client:visible />
+</MainLayout>

@@ -1,0 +1,11 @@
+---
+import DashboardShell from "../../components/DashboardShell.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import SettingsForm from "../../components/SettingsForm";
+---
+
+<MainLayout title="Bolt - Dashboard">
+    <DashboardShell>
+        <SettingsForm client:visible />
+    </DashboardShell>
+</MainLayout>

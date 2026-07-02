@@ -1,0 +1,56 @@
+---
+import AuctionImportUrl from "./AuctionImportUrl";
+---
+
+<label
+    for="add-auction-modal"
+    class="btn btn-primary btn-circle fixed bottom-6 right-6 z-30 shadow-lg cursor-pointer flex items-center justify-center"
+>
+    <span class="text-2xl leading-none">+</span>
+</label>
+
+<input type="checkbox" id="add-auction-modal" class="modal-toggle" />
+<div class="modal modal-bottom sm:modal-middle">
+    <label for="add-auction-modal" class="modal-backdrop"></label>
+    <div class="modal-box w-full max-w-lg relative">
+        <label
+            for="add-auction-modal"
+            class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 z-10"
+            >✕</label
+        >
+        <h3 class="font-bold text-lg mb-6">Add Auction</h3>
+        <div class="tabs tabs-box w-full mb-4 flex">
+            <input
+                type="radio"
+                name="addAuctionTabs"
+                class="tab flex-1"
+                aria-label="Import via URL"
+                checked="checked"
+            />
+            <div
+                class="tab-content bg-base-100 border-base-300 p-6"
+                id="auction-import-url-tab"
+            >
+                <AuctionImportUrl client:only />
+            </div>
+            <script type="module">
+                const modalInput = document.getElementById("add-auction-modal");
+                const tab = document.getElementById("auction-import-url-tab");
+                if (tab && modalInput) {
+                    tab.addEventListener("auction-imported", () => {
+                        modalInput.checked = false;
+                    });
+                }
+            </script>
+            <input
+                type="radio"
+                name="addAuctionTabs"
+                class="tab flex-1"
+                aria-label="Manual Entry"
+            />
+            <div class="tab-content bg-base-100 border-base-300 p-6">
+                Tab content 2
+            </div>
+        </div>
+    </div>
+</div>

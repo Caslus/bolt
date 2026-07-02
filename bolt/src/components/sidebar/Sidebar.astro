@@ -1,0 +1,34 @@
+---
+const { navItems, user, mobile } = Astro.props;
+import NavMenu from "./NavMenu.astro";
+import ProfileSection from "./ProfileSection.astro";
+---
+
+<div class={mobile ? "drawer-side z-40" : "fixed top-0 left-0 h-full z-60"}>
+    {mobile && <label for="mobile-drawer-toggle" class="drawer-overlay" />}
+    <div
+        class="bg-base-200 w-56 h-full flex flex-col shadow-lg animate-slide-in-left relative"
+    >
+        <div
+            class={mobile
+                ? "w-full px-4 py-6 border-b border-base-300 flex items-center"
+                : "w-full px-4 py-8 border-b border-base-300 flex items-center"}
+        >
+            <span class="text-xl font-bold flex items-center gap-2"
+                ><span class="text-2xl">⚡</span>BOLT</span
+            >
+            {
+                mobile && (
+                    <label
+                        for="mobile-drawer-toggle"
+                        class="btn btn-sm btn-circle ml-auto cursor-pointer"
+                    >
+                        ✕
+                    </label>
+                )
+            }
+        </div>
+        <NavMenu navItems={navItems} />
+        <ProfileSection user={user} />
+    </div>
+</div>

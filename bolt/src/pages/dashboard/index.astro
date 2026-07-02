@@ -1,0 +1,14 @@
+---
+import DashboardShell from "../../components/DashboardShell.astro";
+import AuctionGrid from "../../components/auctions/AuctionGrid";
+import MainLayout from "../../layouts/MainLayout.astro";
+import AuctionAddModal from "../../components/auctions/AuctionAddModal.astro";
+---
+
+<MainLayout title="Bolt - Dashboard">
+    <DashboardShell>
+        <h1 class="text-2xl font-bold mb-4">My Auctions</h1>
+        <AuctionGrid client:only />
+        <AuctionAddModal />
+    </DashboardShell>
+</MainLayout>
